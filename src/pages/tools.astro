@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
+---
+
+<BaseLayout title="ابزارها و ویژوال‌های Power BI | یاشار آذرسعید">
+  <section class="section-alt" style="min-height: 75vh;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title" id="tools-page-title">ابزارها و ویژوال‌های Power BI</h1>
+          <p class="section-sub" id="tools-page-sub">
+            افزونه‌های کاربردی برای گزارش‌سازی استاندارد فارسی در Power BI Desktop و Report Server (نسخه جدید و ۲۰۲۰).
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        {powerBiTools.map((tool) => (
+          <article class="card">
+            <div class="tool-meta">
+              <span class="card-tag" style="margin:0;">Custom Visual</span>
+              <span class="mono">{tool.meta}</span>
+            </div>
+            <h3 data-tool-title={tool.id}>{tool.title}</h3>
+            <p data-tool-desc={tool.id}>{tool.description}</p>
+            <div class="tool-actions">
+              <button
+                class="dl-btn"
+                data-key={tool.modern.key}
+                data-name={tool.modern.sheetName}
+                data-url={tool.modern.url}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span><span class="ver-new">نسخه جدید</span> <span class="dl-count">(<span id={`count-${tool.modern.key}`}>0</span>)</span></span>
+              </button>
+
+              <button
+                class="dl-btn"
+                data-key={tool.legacy.key}
+                data-name={tool.legacy.sheetName}
+                data-url={tool.legacy.url}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span><span class="ver-old">نسخه ۲۰۲۰</span> <span class="dl-count">(<span id={`count-${tool.legacy.key}`}>0</span>)</span></span>
+              </button>
+            </div>
+
+            {(tool.postUrl || tool.githubUrl) && (
+              <div class="tool-links">
+                {tool.postUrl ? (
+                  <a href={tool.postUrl} class="tool-link-item primary tool-guide-link">راهنما و معرفی ←</a>
+                ) : (
+                  <span />
+                )}
+                {tool.githubUrl && (
+                  <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" class="tool-link-item tool-gh-link">گیت‌هاب ↗</a>
+                )}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Modal -->
+  <div class="modal-overlay" id="download-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn">✕</button>
+      <div class="modal-title" id="m-title">دریافت فایل ابزار</div>
+      <p class="modal-desc" id="m-desc">جهت دریافت لینک مستقیم و اطلاع از بروزرسانی‌ها، شماره همراه خود را وارد کنید:</p>
+      <input type="tel" class="modal-input" id="m-phone" placeholder="09xxxxxxxxx" maxlength="11" />
+      <div class="modal-error" id="m-error">لطفاً یک شماره همراه معتبر ۱۱ رقمی وارد کنید.</div>
+      <button class="btn btn-primary" style="width:100%;" id="m-submit">تایید و دریافت مستقیم فایل</button>
+    </div>
+  </div>
+
+  <script define:vars={{ GOOGLE_SCRIPT_URL, powerBiTools }}>
+    let activeTool = { key: '', name: '', url: '' };
+
+    const modal = document.getElementById('download-modal');
+    const phoneInput = document.getElementById('m-phone');
+    const errorEl = document.getElementById('m-error');
+    const submitBtn = document.getElementById('m-submit');
+    const titleEl = document.getElementById('m-title');
+
+    const toolsDict = {
+      fa: {
+        pageTitle: 'ابزارها و ویژوال‌های Power BI',
+        pageSub: 'افزونه‌های کاربردی برای گزارش‌سازی استاندارد فارسی در Power BI Desktop و Report Server (نسخه جدید و ۲۰۲۰).',
+        verNew: 'نسخه جدید',
+        verOld: 'نسخه ۲۰۲۰',
+        guide: 'راهنما و معرفی ←',
+        gh: 'گیت‌هاب ↗',
+        mDesc: 'جهت دریافت لینک مستقیم و اطلاع از بروزرسانی‌ها، شماره همراه خود را وارد کنید:',
+        mErr: 'لطفاً یک شماره همراه معتبر ۱۱ رقمی وارد کنید.',
+        mSubmit: 'تایید و دریافت مستقیم فایل',
+        mLoading: 'در حال ثبت و دریافت...',
+        downloadPrefix: 'دریافت ',
+        items: {
+          'shamsi-slicer': { title: 'اسلایسر تاریخ شمسی (Power BI)', desc: 'فیلتر و مدیریت تاریخ‌های شمسی در داشبوردها با سرعت و سازگاری بالا در نسخه‌های جدید و قدیمی‌تر PBIRS.' },
+          'shamsi-calendar': { title: 'تقویم شمسی پیشرفته (Power BI)', desc: 'نمایش ماتریسی و جدولی تقویم شمسی با قابلیت انتخاب بازه‌های زمانی و نمایش تعطیلات رسمی.' },
+          'rtl-table': { title: 'جدول راست‌به‌چپ (RTL Table)', desc: 'نمایش استاندارد جداول فارسی و راست‌به‌چپ در Power BI با چیدمان صحیح ستون‌ها و اسکرول.' },
+          'rtl-matrix': { title: 'ویژوال ماتریس راست به چپ (RTL Matrix)', desc: 'نمایش استاندارد ماتریس‌های فارسی و راست‌به‌چپ در Power BI با چیدمان صحیح سطرها، ستون‌ها و اسکرول.' },
+        },
+      },
+      en: {
+        pageTitle: 'Power BI Tools & Custom Visuals',
+        pageSub: 'Practical visuals for native Persian/RTL reporting in Power BI Desktop and Report Server (Modern & Legacy 2020).',
+        verNew: 'Modern',
+        verOld: 'Legacy 2020',
+        guide: 'Guide & overview →',
+        gh: 'GitHub ↗',
+        mDesc: 'Enter your mobile number to get the direct download link and update notifications:',
+        mErr: 'Please enter a valid 11-digit mobile number (09xxxxxxxxx).',
+        mSubmit: 'Confirm & Download',
+        mLoading: 'Saving & downloading...',
+        downloadPrefix: 'Download ',
+        items: {
+          'shamsi-slicer': { title: 'Shamsi Date Slicer (Power BI)', desc: 'Fast, compatible Shamsi date filtering across modern Power BI and legacy PBIRS environments.' },
+          'shamsi-calendar': { title: 'Advanced Shamsi Calendar (Power BI)', desc: 'Matrix and tabular Shamsi calendar display with custom date ranges and official holidays.' },
+          'rtl-table': { title: 'RTL Table (Power BI)', desc: 'Native right-to-left table visual for Persian and Arabic reports with proper layout and scrolling.' },
+          'rtl-matrix': { title: 'RTL Matrix Visual (Power BI)', desc: 'Native right-to-left matrix visual for Persian and Arabic reports with proper row/column layout and scrolling.' },
+        },
+      },
+    };
+
+    function getLang() {
+      return localStorage.getItem('lang') === 'en' ? 'en' : 'fa';
+    }
+
+    function applyToolsLang(l) {
+      const d = toolsDict[l] || toolsDict.fa;
+      const t = document.getElementById('tools-page-title');
+      const s = document.getElementById('tools-page-sub');
+      const md = document.getElementById('m-desc');
+      if (t) t.textContent = d.pageTitle;
+      if (s) s.textContent = d.pageSub;
+      if (md) md.textContent = d.mDesc;
+      if (errorEl) errorEl.textContent = d.mErr;
+      if (submitBtn && !submitBtn.disabled) submitBtn.textContent = d.mSubmit;
+      document.querySelectorAll('.ver-new').forEach((el) => (el.textContent = d.verNew));
+      document.querySelectorAll('.ver-old').forEach((el) => (el.textContent = d.verOld));
+      document.querySelectorAll('.tool-guide-link').forEach((el) => (el.textContent = d.guide));
+      document.querySelectorAll('.tool-gh-link').forEach((el) => (el.textContent = d.gh));
+      document.querySelectorAll('[data-tool-title]').forEach((el) => {
+        const id = el.getAttribute('data-tool-title');
+        if (d.items[id]) el.textContent = d.items[id].title;
+      });
+      document.querySelectorAll('[data-tool-desc]').forEach((el) => {
+        const id = el.getAttribute('data-tool-desc');
+        if (d.items[id]) el.textContent = d.items[id].desc;
+      });
+      document.querySelectorAll('.tool-guide-link').forEach((el) => {
+  el.textContent = d.guide;
+  const href = el.getAttribute('href');
+  if (href) {
+    el.setAttribute('href', href.replace(/-(fa|en)$/, `-${l}`));
+  }
+});
+    }
+
+    applyToolsLang(getLang());
+    document.getElementById('lang-toggle')?.addEventListener('click', () => {
+      setTimeout(() => applyToolsLang(getLang()), 0);
+    });
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    function clearError() {
+      errorEl.style.display = 'none';
+    }
+
+    function logToGoogleSheet(phoneVal, isRepeat) {
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({
+          phone: isRepeat ? `${phoneVal} (دانلود مجدد)` : phoneVal,
+          fileName: activeTool.name,
+        }),
+      }).catch(() => {});
+    }
+
+    function incrementLocalCount(key) {
+      const el = document.getElementById(`count-${key}`);
+      if (!el) return;
+      const next = (parseInt(el.textContent, 10) || 0) + 1;
+      el.textContent = next;
+      localStorage.setItem(`cached_count-${key}`, next);
+    }
+
+    function loadDownloadCount(sheetFileName, elementId) {
+      const el = document.getElementById(elementId);
+      const cached = localStorage.getItem(`cached_${elementId}`);
+      if (cached && el) el.textContent = cached;
+
+      fetch(`${GOOGLE_SCRIPT_URL}?file=${encodeURIComponent(sheetFileName)}`)
+        .then((r) => r.json())
+        .then((d) => {
+          if (d && d.count !== undefined && el) {
+            el.textContent = d.count;
+            localStorage.setItem(`cached_${elementId}`, d.count);
+          }
+        })
+        .catch(() => {});
+    }
+
+    document.querySelectorAll('.dl-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        const name = btn.dataset.name;
+        const url = btn.dataset.url;
+        activeTool = { key, name, url };
+
+        const savedPhone = localStorage.getItem('user_phone');
+        if (savedPhone) {
+          if (!localStorage.getItem(`downloaded_${key}`)) {
+            logToGoogleSheet(savedPhone, false);
+            incrementLocalCount(key);
+            localStorage.setItem(`downloaded_${key}`, 'true');
+          }
+          window.location.href = activeTool.url;
+          return;
+        }
+
+        const d = toolsDict[getLang()];
+        titleEl.textContent = `${d.downloadPrefix}${name}`;
+        phoneInput.value = '';
+        clearError();
+        modal.classList.add('active');
+        setTimeout(() => phoneInput.focus(), 120);
+      });
+    });
+
+    document.getElementById('modal-close-btn')?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    phoneInput?.addEventListener('input', clearError);
+
+    submitBtn?.addEventListener('click', () => {
+      const d = toolsDict[getLang()];
+      const phoneVal = phoneInput.value.trim();
+      if (!/^09[0-9]{9}$/.test(phoneVal)) {
+        errorEl.style.display = 'block';
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = d.mLoading;
+      localStorage.setItem('user_phone', phoneVal);
+      localStorage.setItem(`downloaded_${activeTool.key}`, 'true');
+      logToGoogleSheet(phoneVal, false);
+      incrementLocalCount(activeTool.key);
+
+      setTimeout(() => {
+        window.location.href = activeTool.url;
+        submitBtn.disabled = false;
+        submitBtn.textContent = d.mSubmit;
+        closeModal();
+      }, 650);
+    });
+
+    powerBiTools.forEach((tool) => {
+      loadDownloadCount(tool.modern.sheetName, `count-${tool.modern.key}`);
+      loadDownloadCount(tool.legacy.sheetName, `count-${tool.legacy.key}`);
+    });
+  </script>
+</BaseLayout>

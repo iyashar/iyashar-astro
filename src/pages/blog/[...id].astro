@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const isoDate = post.data.pubDate.toISOString().slice(0, 10);
+const postDir = post.data.lang === 'en' ? 'ltr' : 'rtl';
+---
+
+<BaseLayout title={`${post.data.title} | یاشار آذرسعید`}>
+  <article
+    class="article-wrap"
+    dir={postDir}
+    style={`text-align: ${postDir === 'ltr' ? 'left' : 'right'};`}
+  >
+    <div class="article-meta">
+      <span class="card-tag" style="margin:0;">{post.data.category}</span>
+      <span class="post-date" style="margin:0;">
+        <span class="js-date" data-date={isoDate}>{isoDate}</span>
+      </span>
+    </div>
+    <h1 class="article-title">{post.data.title}</h1>
+    <div class="article-prose" dir={postDir}>
+      <Content />
+    </div>
+    <a href="/blog" class="article-back" id="back-link">← بازگشت به یادداشت‌ها</a>
+  </article>
+
+  <script is:inline define:vars={{ postId: post.id, postLang: post.data.lang }}>
+    const faFmt = new Intl.DateTimeFormat('fa-IR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+
+    function getLang() {
+      return localStorage.getItem('lang') === 'en' ? 'en' : 'fa';
+    }
+
+    function applyArticleLang(l) {
+      const back = document.getElementById('back-link');
+      if (back) {
+        back.textContent = l === 'fa' ? '← بازگشت به یادداشت‌ها' : '← Back to articles';
+      }
+      document.querySelectorAll('.js-date').forEach((el) => {
+        const iso = el.getAttribute('data-date');
+        if (!iso) return;
+        if (l === 'fa') {
+          el.textContent = faFmt.format(new Date(iso + 'T12:00:00Z'));
+          el.style.fontFamily = "'Vazirmatn', sans-serif";
+          el.style.direction = 'rtl';
+        } else {
+          el.textContent = iso;
+          el.style.fontFamily = "'JetBrains Mono', monospace";
+          el.style.direction = 'ltr';
+        }
+      });
+    }
+
+    applyArticleLang(getLang());
+
+    document.getElementById('lang-toggle')?.addEventListener('click', () => {
+      setTimeout(() => {
+        const nextLang = getLang();
+        // اگر نام فایل به -fa یا -en ختم می‌شود، کاربر را به نسخه متناظر ببر
+        if (nextLang !== postLang && /-(fa|en)$/.test(postId)) {
+          const targetId = postId.replace(/-(fa|en)$/, `-${nextLang}`);
+          window.location.href = `/blog/${targetId}`;
+          return;
+        }
+        applyArticleLang(nextLang);
+      }, 0);
+    });
+  </script>
+</BaseLayout>

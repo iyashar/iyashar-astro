@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-i18n="eyebrow">تحلیل‌گر ارشد داده و متخصص هوش تجاری</span>
+        </div>
+        <h1 data-i18n="heroTitle">طراحی زیرساخت داده، داشبوردهای مدیریتی و ابزارهای تخصصی <span style="white-space: nowrap;">Power BI</span></h1>
+        <p data-i18n="heroDesc">
+          کمک به سازمان‌ها برای تبدیل داده‌های پراکنده به تصمیم‌های دقیق، همراه با ارائه افزونه‌های راست‌به‌چپ و تقویم شمسی برای Power BI و انتشار تجربیات واقعی در هوش تجاری و اتوماسیون.
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary" data-i18n="ctaPrimary">درخواست مشاوره و همکاری</a>
+          <a href="/tools" class="btn btn-secondary" data-i18n="ctaSecondary">مشاهده ابزارهای Power BI</a>
+        </div>
+      </div>
+
+      <!-- Animated Data Pipeline Visual -->
+      <aside class="hero-visual" aria-label="Animated Data Pipeline">
+        <svg viewBox="0 0 420 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="var(--viz-grid)" stroke-width="1">
+            <line x1="20" y1="56" x2="400" y2="56"/>
+            <line x1="20" y1="106" x2="400" y2="106"/>
+            <line x1="20" y1="156" x2="400" y2="156"/>
+            <line x1="20" y1="206" x2="400" y2="206"/>
+          </g>
+
+          <g>
+            <!-- Sources (Bold text) -->
+            <rect x="14" y="14" width="72" height="24" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <circle cx="25" cy="26" r="2.8" fill="var(--accent-gold)" class="pulse-dot"/>
+            <text x="33" y="29.5" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="var(--text)" class="src-label" id="src-1">SQL</text>
+
+            <rect x="14" y="44" width="72" height="24" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <circle cx="25" cy="56" r="2.8" fill="var(--accent-gold)" class="pulse-dot d2"/>
+            <text x="33" y="59.5" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="var(--text)" class="src-label" id="src-2">ERP</text>
+
+            <rect x="14" y="74" width="72" height="24" rx="6" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <circle cx="25" cy="86" r="2.8" fill="var(--accent-gold)" class="pulse-dot d3"/>
+            <text x="33" y="89.5" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="var(--text)" class="src-label" id="src-3">Excel</text>
+
+            <!-- Flow: Sources -> ETL/ELT -->
+            <path d="M86 26 C98 26, 98 56, 108 56" stroke="var(--accent-gold)" stroke-width="1.6" fill="none" class="flow-line"/>
+            <path d="M86 56 L108 56" stroke="var(--accent-gold)" stroke-width="1.6" fill="none" class="flow-line-slow"/>
+            <path d="M86 86 C98 86, 98 56, 108 56" stroke="var(--accent-gold)" stroke-width="1.6" fill="none" class="flow-line"/>
+
+            <!-- Stage 2: ETL/ELT (Highlighted) -->
+            <rect x="108" y="34" width="66" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent-gold)" stroke-width="1.5"/>
+            <text x="141" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="var(--text)">ETL/ELT</text>
+            <text x="141" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="var(--accent-gold)">Pipeline</text>
+
+            <!-- Flow: ETL/ELT -> DWH -->
+            <path d="M174 56 L196 56" stroke="var(--accent-gold)" stroke-width="1.7" fill="none" class="flow-line"/>
+
+            <!-- Stage 3: Data Warehouse (Normal / Neutral) -->
+            <rect x="196" y="28" width="90" height="56" rx="9" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <g transform="translate(233, 35)">
+              <ellipse cx="8" cy="3" rx="7" ry="2.4" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/>
+              <path d="M1 3 v6 c0 1.3 3.1 2.4 7 2.4 s7 -1.1 7 -2.4 v-6" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/>
+              <path d="M1 6 c0 1.3 3.1 2.4 7 2.4 s7 -1.1 7 -2.4" fill="none" stroke="var(--text-muted)" stroke-width="1.1"/>
+            </g>
+            <text x="241" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--text)">DWH</text>
+            <text x="241" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--text-muted)">Star Schema</text>
+
+            <!-- Flow: DWH -> Power BI -->
+            <path d="M286 56 L308 56" stroke="var(--accent-gold)" stroke-width="1.7" fill="none" class="flow-line-slow"/>
+
+            <!-- Stage 4: Power BI (Highlighted) -->
+            <rect x="308" y="32" width="98" height="48" rx="9" fill="var(--accent-soft)" stroke="var(--accent-gold)" stroke-width="1.5"/>
+            <circle cx="323" cy="56" r="3.6" fill="var(--accent-gold)" class="pulse-dot d3"/>
+            <text x="333" y="53" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--text)">Power BI</text>
+            <text x="333" y="67" font-family="JetBrains Mono, monospace" font-size="7.8" fill="var(--accent-gold)">DAX • RTL</text>
+          </g>
+
+          <!-- Analytics Panel -->
+          <rect x="14" y="112" width="392" height="140" rx="10" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="34" y="134" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text-muted)">THROUGHPUT &amp; KPI</text>
+          <g>
+            <rect x="34"  y="200" width="18" height="34" rx="4" fill="var(--viz-bar-muted)" class="bar-anim b1"/>
+            <rect x="60"  y="178" width="18" height="56" rx="4" fill="var(--viz-bar-muted)" class="bar-anim b2"/>
+            <rect x="86"  y="162" width="18" height="72" rx="4" fill="var(--accent-gold)" opacity="0.82" class="bar-anim b3"/>
+            <rect x="112" y="186" width="18" height="48" rx="4" fill="var(--viz-bar-muted)" class="bar-anim b4"/>
+            <rect x="138" y="152" width="18" height="82" rx="4" fill="var(--accent-gold)" class="bar-anim b5"/>
+            <rect x="164" y="168" width="18" height="66" rx="4" fill="var(--accent-gold)" opacity="0.58" class="bar-anim b6"/>
+          </g>
+
+          <text x="218" y="134" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text-muted)">LIVE TREND</text>
+          <line x1="218" y1="234" x2="386" y2="234" stroke="var(--viz-grid)" stroke-width="1.2"/>
+          <path d="M218 220 L246 204 L274 212 L302 178 L330 186 L358 154 L386 146"
+                stroke="var(--accent-gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" class="trend-path"/>
+          <circle cx="302" cy="178" r="3.5" fill="var(--bg-card)" stroke="var(--accent-gold)" stroke-width="2"/>
+          <circle cx="358" cy="154" r="3.5" fill="var(--bg-card)" stroke="var(--accent-gold)" stroke-width="2"/>
+          <circle cx="386" cy="146" r="4" fill="var(--accent-gold)" class="pulse-dot d2"/>
+        </svg>
+        <div class="viz-caption">
+          <span class="live-badge"><span class="live-dot"></span>DATA PIPELINE</span>
+          <span>SOURCES &rarr; DWH &rarr; POWER BI</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="srvTitle">خدمات و راهکارهای تخصصی</h2>
+          <p class="section-sub" data-i18n="srvSub">تمرکز بر پروژه‌هایی که خروجی عملیاتی، قابل نگهداری و منطبق بر نیاز واقعی کسب‌وکار دارند.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-tag">Power BI • DAX • SQL</span>
+          <h3 data-i18n="s1T">معماری داده و هوش تجاری سازمانی</h3>
+          <p data-i18n="s1D">طراحی مدل‌های ستاره‌ای (Star Schema)، داشبوردهای مدیریتی تولید، موجودی، تدارکات و کنترل بهای تمام‌شده و انحراف مصرف (BOM).</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">ERP • ETL • API</span>
+          <h3 data-i18n="s2T">یکپارچه‌سازی سیستم‌ها و اتوماسیون</h3>
+          <p data-i18n="s2D">اتصال پایگاه‌های داده ناهمگون، ساخت خطوط لوله داده (Data Pipelines) و خودکارسازی ارسال گزارش‌های دوره‌ای و گردش‌کارهای سازمانی.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Custom Visuals • AI</span>
+          <h3 data-i18n="s3T">توسعه ویژوال‌های سفارشی و پلتفرم داده</h3>
+          <p data-i18n="s3D">طراحی و پیاده‌سازی ویژوال‌های اختصاصی Power BI (مناسب Desktop و PBIRS) و سامانه‌های جمع‌آوری و تحلیل داده هوشمند.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">BPM • Systems • Advisory</span>
+          <h3 data-i18n="s4T">مشاوره سیستم‌ها، فرآیندها و استقرار نرم‌افزار</h3>
+          <p data-i18n="s4D">عارضه‌یابی و بازطراحی فرآیندهای کسب‌وکار، تدوین روش‌ها و همراهی در انتخاب و استقرار نرم‌افزارهای سازمانی و ERP.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Contact -->
+  <section id="contact" class="section-alt">
+    <div class="container contact-grid">
+      <div>
+        <h2 class="section-title" style="margin-bottom: 12px;" data-i18n="aboutTitle">درباره من و همکاری</h2>
+        <p class="section-sub" style="margin-bottom: 20px;" data-i18n="aboutDesc">
+          یاشار آذرسعید — تحلیل‌گر ارشد داده و متخصص هوش تجاری، پژوهشگر دکتری مهندسی صنایع در دانشگاه تهران. در حال حاضر روی معماری داده، گزارش‌سازی سازمانی و توسعه ابزارهای کاربردی Power BI و اتوماسیون فرآیندها کار می‌کنم.
+        </p>
+        <button class="btn btn-primary" id="vcard-btn" data-i18n="saveVcard">ذخیره اطلاعات تماس (vCard)</button>
+      </div>
+
+      <div class="contact-list">
+        <!-- ستون راست: تماس و ایمیل‌ها -->
+        <div class="contact-col">
+          <a href="tel:+989113406338" class="contact-item">
+            <span data-i18n="cPhone">تلفن</span>
+            <span class="mono">+98 911 340 6338</span>
+          </a>
+          <a href="mailto:info@iyashar.ir" class="contact-item">
+            <span data-i18n="cEmail">ایمیل رسمی</span>
+            <span class="mono">info@iyashar.ir</span>
+          </a>
+          <a href="mailto:y.azarsaeid@ut.ac.ir" class="contact-item">
+            <span data-i18n="cEdu">ایمیل آکادمیک</span>
+            <span class="mono">y.azarsaeid@ut.ac.ir</span>
+          </a>
+        </div>
+
+        <!-- ستون چپ: شبکه‌های اجتماعی -->
+        <div class="contact-col">
+          <a href="https://github.com/iyashar/" target="_blank" class="contact-item">
+            <span data-i18n="cGh">گیت‌هاب</span>
+            <span class="mono">gh/iyashar</span>
+          </a>
+          <a href="https://www.linkedin.com/in/iyashar/" target="_blank" class="contact-item">
+            <span data-i18n="cLi">لینکدین</span>
+            <span class="mono">in/iyashar</span>
+          </a>
+          <a href="https://t.me/iyasharA" target="_blank" class="contact-item">
+            <span data-i18n="cTg">تلگرام</span>
+            <span class="mono">@iyasharA</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.getElementById('vcard-btn')?.addEventListener('click', () => {
+      const vcard = [
+        "BEGIN:VCARD", "VERSION:3.0",
+        "N:Azarsaeid;Yashar;;;",
+        "FN:Yashar Azarsaeid (یاشار آذرسعید)",
+        "TITLE:Senior Data Analyst & BI Specialist | Ph.D. Candidate in Industrial Engineering (UT)",
+        "TEL;TYPE=CELL,VOICE:+989113406338",
+        "EMAIL;TYPE=PREF,INTERNET:info@iyashar.ir",
+        "EMAIL;TYPE=INTERNET:y.azarsaeid@ut.ac.ir",
+        "URL:https://iyashar.ir",
+        "URL:https://www.linkedin.com/in/iyashar/",
+        "URL:https://github.com/iyashar/",
+        "END:VCARD"
+      ].join("\n");
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "Yashar_Azarsaeid.vcf";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+
+    const sourcePools = [
+      { id: 'src-1', list: ['SQL', 'Oracle', 'Postgres'], delay: 0 },
+      { id: 'src-2', list: ['ERP', 'CRM', 'SharePt'], delay: 900 },
+      { id: 'src-3', list: ['Excel', 'REST API', 'Python'], delay: 1800 },
+    ];
+
+    sourcePools.forEach(({ id, list, delay }) => {
+      let idx = 0;
+      const el = document.getElementById(id);
+      if (!el) return;
+      setTimeout(() => {
+        setInterval(() => {
+          el.style.opacity = '0';
+          setTimeout(() => {
+            idx = (idx + 1) % list.length;
+            el.textContent = list[idx];
+            el.style.opacity = '1';
+          }, 300);
+        }, 3200);
+      }, delay);
+    });س
+  </script>
+</BaseLayout>
