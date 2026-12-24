@@ -36,7 +36,7 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span><span class="ver-new">نسخه جدید</span> <span class="dl-count"></span></span>
+                <span class="ver-new">نسخه جدید</span>
               </button>
 
               <button
@@ -50,7 +50,7 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span><span class="ver-old">نسخه ۲۰۲۰</span> <span class="dl-count"></span></span>
+                <span class="ver-old">نسخه ۲۰۲۰</span>
               </button>
             </div>
 
@@ -84,7 +84,7 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
     </div>
   </div>
 
-  <script define:vars={{ GOOGLE_SCRIPT_URL, powerBiTools }}>
+  <script define:vars={{ GOOGLE_SCRIPT_URL }}>
     let activeTool = { key: '', name: '', url: '' };
 
     const modal = document.getElementById('download-modal');
@@ -150,7 +150,6 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
       if (submitBtn && !submitBtn.disabled) submitBtn.textContent = d.mSubmit;
       document.querySelectorAll('.ver-new').forEach((el) => (el.textContent = d.verNew));
       document.querySelectorAll('.ver-old').forEach((el) => (el.textContent = d.verOld));
-      document.querySelectorAll('.tool-guide-link').forEach((el) => (el.textContent = d.guide));
       document.querySelectorAll('.tool-gh-link').forEach((el) => (el.textContent = d.gh));
       document.querySelectorAll('[data-tool-title]').forEach((el) => {
         const id = el.getAttribute('data-tool-title');
@@ -161,12 +160,12 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
         if (d.items[id]) el.textContent = d.items[id].desc;
       });
       document.querySelectorAll('.tool-guide-link').forEach((el) => {
-  el.textContent = d.guide;
-  const href = el.getAttribute('href');
-  if (href) {
-    el.setAttribute('href', href.replace(/-(fa|en)$/, `-${l}`));
-  }
-});
+        el.textContent = d.guide;
+        const href = el.getAttribute('href');
+        if (href) {
+          el.setAttribute('href', href.replace(/-(fa|en)$/, `-${l}`));
+        }
+      });
     }
 
     applyToolsLang(getLang());
@@ -193,30 +192,6 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
       }).catch(() => {});
     }
 
-    function incrementLocalCount(key) {
-      const el = document.getElementById(`count-${key}`);
-      if (!el) return;
-      const next = (parseInt(el.textContent, 10) || 0) + 1;
-      el.textContent = next;
-      localStorage.setItem(`cached_count-${key}`, next);
-    }
-
-    function loadDownloadCount(sheetFileName, elementId) {
-      const el = document.getElementById(elementId);
-      const cached = localStorage.getItem(`cached_${elementId}`);
-      if (cached && el) el.textContent = cached;
-
-      fetch(`${GOOGLE_SCRIPT_URL}?file=${encodeURIComponent(sheetFileName)}`)
-        .then((r) => r.json())
-        .then((d) => {
-          if (d && d.count !== undefined && el) {
-            el.textContent = d.count;
-            localStorage.setItem(`cached_${elementId}`, d.count);
-          }
-        })
-        .catch(() => {});
-    }
-
     document.querySelectorAll('.dl-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.key;
@@ -228,7 +203,6 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
         if (savedPhone) {
           if (!localStorage.getItem(`downloaded_${key}`)) {
             logToGoogleSheet(savedPhone, false);
-            incrementLocalCount(key);
             localStorage.setItem(`downloaded_${key}`, 'true');
           }
           window.location.href = activeTool.url;
@@ -262,7 +236,6 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
       localStorage.setItem('user_phone', phoneVal);
       localStorage.setItem(`downloaded_${activeTool.key}`, 'true');
       logToGoogleSheet(phoneVal, false);
-      incrementLocalCount(activeTool.key);
 
       setTimeout(() => {
         window.location.href = activeTool.url;
@@ -270,11 +243,6 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
         submitBtn.textContent = d.mSubmit;
         closeModal();
       }, 650);
-    });
-
-    powerBiTools.forEach((tool) => {
-      loadDownloadCount(tool.modern.sheetName, `count-${tool.modern.key}`);
-      loadDownloadCount(tool.legacy.sheetName, `count-${tool.legacy.key}`);
     });
   </script>
 </BaseLayout>
