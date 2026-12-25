@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
+
+const API_BASE = 'https://api.iyashar.ir';
+const BOT_USERNAME = 'iYashar_PBIVbot'; // آیدی ربات را بدون @ اینجا بگذار
 ---
 
 <BaseLayout title="ابزارها و ویژوال‌های Power BI | یاشار آذرسعید">
@@ -29,7 +32,7 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
                 class="dl-btn"
                 data-key={tool.modern.key}
                 data-name={tool.modern.sheetName}
-                data-url={tool.modern.url}
+                data-url={`${API_BASE}/download/${tool.id}?ed=modern`}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -43,7 +46,7 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
                 class="dl-btn"
                 data-key={tool.legacy.key}
                 data-name={tool.legacy.sheetName}
-                data-url={tool.legacy.url}
+                data-url={`${API_BASE}/download/${tool.id}?ed=pbirs`}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -54,18 +57,24 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
               </button>
             </div>
 
-            {(tool.postUrl || tool.githubUrl) && (
-              <div class="tool-links">
-                {tool.postUrl ? (
-                  <a href={tool.postUrl} class="tool-link-item primary tool-guide-link">راهنما و معرفی ←</a>
-                ) : (
-                  <span />
-                )}
-                {tool.githubUrl && (
-                  <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" class="tool-link-item tool-gh-link">گیت‌هاب ↗</a>
-                )}
-              </div>
-            )}
+            <div class="tool-links">
+              {tool.postUrl ? (
+                <a href={tool.postUrl} class="tool-link-item primary tool-guide-link">راهنما و معرفی ←</a>
+              ) : (
+                <span />
+              )}
+              <a
+                href={`https://t.me/${BOT_USERNAME}?start=prod_${tool.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tool-link-item tool-tg-link"
+              >
+                ربات تلگرام ↗
+              </a>
+              {tool.githubUrl && (
+                <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" class="tool-link-item tool-gh-link">گیت‌هاب ↗</a>
+              )}
+            </div>
           </article>
         ))}
       </div>
@@ -100,6 +109,7 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
         verNew: 'نسخه جدید',
         verOld: 'نسخه ۲۰۲۰',
         guide: 'راهنما و معرفی ←',
+        tg: 'ربات تلگرام ↗',
         gh: 'گیت‌هاب ↗',
         mDesc: 'جهت دریافت لینک مستقیم و اطلاع از بروزرسانی‌ها، شماره همراه خود را وارد کنید:',
         mErr: 'لطفاً یک شماره همراه معتبر ۱۱ رقمی وارد کنید.',
@@ -119,6 +129,7 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
         verNew: 'Modern',
         verOld: 'Legacy 2020',
         guide: 'Guide & overview →',
+        tg: 'Telegram Bot ↗',
         gh: 'GitHub ↗',
         mDesc: 'Enter your mobile number to get the direct download link and update notifications:',
         mErr: 'Please enter a valid 11-digit mobile number (09xxxxxxxxx).',
@@ -150,6 +161,7 @@ import { GOOGLE_SCRIPT_URL, powerBiTools } from '../data/tools';
       if (submitBtn && !submitBtn.disabled) submitBtn.textContent = d.mSubmit;
       document.querySelectorAll('.ver-new').forEach((el) => (el.textContent = d.verNew));
       document.querySelectorAll('.ver-old').forEach((el) => (el.textContent = d.verOld));
+      document.querySelectorAll('.tool-tg-link').forEach((el) => (el.textContent = d.tg));
       document.querySelectorAll('.tool-gh-link').forEach((el) => (el.textContent = d.gh));
       document.querySelectorAll('[data-tool-title]').forEach((el) => {
         const id = el.getAttribute('data-tool-title');
